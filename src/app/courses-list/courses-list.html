@@ -1,0 +1,161 @@
+<div class="courses-container">
+  <h1>Наши курсы по выпечке хлеба</h1>
+  
+  <div class="controls">
+
+    <div class="filter-group">
+      <label>Уровень:</label>
+      <select [(ngModel)]="selectedLevel">
+        <option value="all">Все уровни</option>
+        <option value="beginner">Начальный</option>
+        <option value="intermediate">Средний</option>
+        <option value="advanced">Продвинутый</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="showOnlyAvailable">
+        Только доступные курсы
+      </label>
+    </div>
+
+    <div class="view-toggle">
+      <button (click)="setViewMode('grid')" 
+              [ngClass]="{'active': viewMode === 'grid'}">
+        Сетка
+      </button>
+      <button (click)="setViewMode('list')" 
+              [ngClass]="{'active': viewMode === 'list'}">
+        Список
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="getFilteredCourses().length === 0" class="no-courses">
+    <p>😕 По вашему фильтру нет курсов</p>
+  </div>
+
+  <div *ngIf="getFilteredCourses().length > 0" class="courses-count">
+    Найдено курсов: <strong>{{ getFilteredCourses().length }}</strong>
+  </div>
+
+  <div [ngSwitch]="viewMode">
+
+    <div *ngSwitchCase="'grid'" class="courses-grid">
+
+      <div *ngFor="let course of getFilteredCourses()" 
+           class="course-card"
+           [ngClass]="{'unavailable': !course.isAvailable}">
+        
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description }}</p>
+        
+        <div class="course-info">
+          <span class="duration">⏱ {{ course.duration }}</span>
+ 
+          <span class="level" 
+                [ngClass]="getLevelClass(course.level)">
+            {{ getLevelText(course.level) }}
+          </span>
+        </div>
+        
+        <div class="course-details">
+          <span class="students">👥 {{ course.studentsCount }} студентов</span>
+
+          <span class="rating" 
+                [ngStyle]="{'color': getRatingColor(course.rating)}">
+            ⭐ {{ course.rating }}
+          </span>
+        </div>
+        
+        <div class="course-footer">
+          <span class="price" *ngIf="course.price > 0; else freeCourse">
+            {{ course.price }} ₽
+          </span>
+          <ng-template #freeCourse>
+            <span class="price free">Бесплатно</span>
+          </ng-template>
+
+          <span class="availability" 
+                *ngIf="course.isAvailable; else notAvailable"
+                [ngStyle]="{'background': '#e8f5e8'}">
+            ✅ Доступен
+          </span>
+          <ng-template #notAvailable>
+            <span class="availability unavailable" [ngStyle]="{'background': '#ffebee'}">
+              ❌ Скоро
+            </span>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <div *ngSwitchCase="'list'" class="courses-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Уровень</th>
+            <th>Длительность</th>
+            <th>Рейтинг</th>
+            <th>Цена</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let course of getFilteredCourses()"
+              [ngClass]="{'unavailable-row': !course.isAvailable}">
+            
+            <td>{{ course.title }}</td>
+
+            <td>
+              <span [ngClass]="getLevelClass(course.level)">
+                {{ getLevelText(course.level) }}
+              </span>
+            </td>
+            
+            <td>{{ course.duration }}</td>
+
+            <td [ngStyle]="{'color': getRatingColor(course.rating), 'font-weight': 'bold'}">
+              {{ course.rating }}
+            </td>
+
+            <td>
+              <span *ngIf="course.price > 0; else freePrice">
+                {{ course.price }} ₽
+              </span>
+              <ng-template #freePrice>Бесплатно</ng-template>
+            </td>
+
+            <td>
+              <span [ngStyle]="{
+                'color': course.isAvailable ? '#2e7d32' : '#c62828',
+                'font-weight': 'bold'
+              }">
+                {{ course.isAvailable ? 'Доступен' : 'Скоро' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngSwitchDefault>
+      <p>Выберите режим отображения</p>
+    </div>
+  </div>
+  
+<div class="statistics" *ngIf="courses.length > 0">
+  <h3>Статистика</h3>
+  <p>Всего курсов: {{ courses.length }}</p>
+  <p>Доступно сейчас: {{ getAvailableCount() }}</p>  
+
+  <div>Уровни: 
+    <span *ngFor="let level of ['beginner', 'intermediate', 'advanced']; let last = last">
+      {{ getLevelText(level) }} ({{ getCountByLevel(level) }})  
+      <span *ngIf="!last">, </span>
+    </span>
+  </div>
+</div>
+</div>

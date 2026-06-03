@@ -1,0 +1,71 @@
+<div class="catalog-container">
+  <h2>📚 Каталог курсов по выпечке хлеба</h2>
+  
+  <!-- Кнопки фильтрации -->
+  <div class="filters">
+    <button (click)="filterByLevel('all')" [class.active]="selectedLevel === 'all'">
+      Все курсы
+    </button>
+    <button (click)="filterByLevel('beginner')" [class.active]="selectedLevel === 'beginner'">
+      🥖 Начальный
+    </button>
+    <button (click)="filterByLevel('intermediate')" [class.active]="selectedLevel === 'intermediate'">
+      🥨 Средний
+    </button>
+    <button (click)="filterByLevel('advanced')" [class.active]="selectedLevel === 'advanced'">
+      🥐 Продвинутый
+    </button>
+    <button (click)="showOnlyAvailable()">
+      ✅ Только доступные
+    </button>
+    <button (click)="resetFilter()">
+      🔄 Сбросить
+    </button>
+  </div>
+  
+  <!-- Информация -->
+  <div class="info">
+    <p>Всего курсов в сервисе: <strong>{{ totalCount }}</strong></p>
+    <p>Показано: <strong>{{ filteredCourses.length }}</strong> курсов</p>
+  </div>
+  
+  <!-- Список курсов -->
+  <div class="courses-list">
+    <div *ngFor="let course of filteredCourses" class="course-card" [class.unavailable]="!course.isAvailable">
+      <h3>{{ course.title }}</h3>
+      <p class="description">{{ course.description }}</p>
+      
+      <div class="details">
+        <span class="duration">⏱️ {{ course.duration }}</span>
+        <span class="level">{{ getLevelText(course.level) }}</span>
+        <span class="rating" [style.color]="getRatingColor(course.rating)">
+          ⭐ {{ course.rating }}
+        </span>
+      </div>
+      
+      <div class="footer">
+        <span class="price">{{ course.price }} ₽</span>
+        <span class="students">👥 {{ course.studentsCount }} студентов</span>
+        <span class="status" [class.available]="course.isAvailable" [class.unavailable]="!course.isAvailable">
+          {{ course.isAvailable ? '✅ Доступен' : '❌ Скоро' }}
+        </span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Если нет курсов -->
+  <div *ngIf="filteredCourses.length === 0" class="empty">
+    <p>😕 Курсов не найдено</p>
+  </div>
+  
+  <!-- Объяснение -->
+  <div class="explanation">
+    <h3>📖 Как работает сервис?</h3>
+    <ul>
+      <li><strong>CourseService</strong> - сервис, который хранит все данные о курсах</li>
+      <li>Данные находятся в одном месте - в сервисе</li>
+      <li>Компонент получает данные через сервис</li>
+      <li>Сервис внедряется в компонент через конструктор</li>
+    </ul>
+  </div>
+</div>

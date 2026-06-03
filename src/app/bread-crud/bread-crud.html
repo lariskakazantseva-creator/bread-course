@@ -1,0 +1,203 @@
+<div class="crud-container">
+  <h2>🍞 Мои рецепты хлеба</h2>
+  
+  <!-- ============================================ -->
+  <!-- БЛОК 1: ДЕМОНСТРАЦИЯ PIPES (ЛАБА №9)         -->
+  <!-- ============================================ -->
+  
+  <div class="demo-section">
+    <h3>📚 Демонстрация Pipes (Лабораторная работа №9)</h3>
+    
+    <div class="demo-grid">
+      
+      <!-- 1. CurrencyPipe -->
+      <div class="demo-card">
+        <h4>1. CurrencyPipe (валюта)</h4>
+        <p><strong>Было:</strong> 250</p>
+        <p><strong>Стало:</strong> {{ 250 | currency:'RUB':'symbol':'1.0-0' }}</p>
+        <p><code>{{ 250 | currency:'RUB':'symbol':'1.0-0' }}</code></p>
+        <p class="note">Форматирует число в валюту. RUB — рубли, symbol — значок ₽</p>
+      </div>
+      
+      <!-- 2. PercentPipe -->
+      <div class="demo-card">
+        <h4>2. PercentPipe (проценты)</h4>
+        <p><strong>Было:</strong> 0.85</p>
+        <p><strong>Стало:</strong> {{ 0.85 | percent:'1.0-0' }}</p>
+        <p><code>{{ 0.85 | percent:'1.0-0' }}</code></p>
+        <p class="note">Преобразует десятичную дробь в проценты (0.85 → 85%)</p>
+      </div>
+      
+      <!-- 3. UpperCasePipe -->
+      <div class="demo-card">
+        <h4>3. UpperCasePipe (верхний регистр)</h4>
+        <p><strong>Было:</strong> французский багет</p>
+        <p><strong>Стало:</strong> {{ 'французский багет' | uppercase }}</p>
+        <p><code>{{ 'французский багет' | uppercase }}</code></p>
+        <p class="note">Переводит всю строку в ВЕРХНИЙ РЕГИСТР</p>
+      </div>
+      
+      <!-- 4. LowerCasePipe -->
+      <div class="demo-card">
+        <h4>4. LowerCasePipe (нижний регистр)</h4>
+        <p><strong>Было:</strong> ФРАНЦУЗСКИЙ БАГЕТ</p>
+        <p><strong>Стало:</strong> {{ 'ФРАНЦУЗСКИЙ БАГЕТ' | lowercase }}</p>
+        <p><code>{{ 'ФРАНЦУЗСКИЙ БАГЕТ' | lowercase }}</code></p>
+        <p class="note">Переводит всю строку в нижний регистр</p>
+      </div>
+      
+      <!-- 5. DatePipe -->
+      <div class="demo-card">
+        <h4>5. DatePipe (дата)</h4>
+        <p><strong>Было:</strong> 2024-01-15</p>
+        <p><strong>Стало:</strong> {{ currentDate | date:'dd MMMM yyyy' }}</p>
+        <p><code>{{ currentDate | date:'dd MMMM yyyy' }}</code></p>
+        <p class="note">Форматирует дату. Можно задать любой формат: dd.MM.yyyy, HH:mm и т.д.</p>
+      </div>
+      
+      <!-- 6. DecimalPipe -->
+      <div class="demo-card">
+        <h4>6. DecimalPipe (числа)</h4>
+        <p><strong>Было:</strong> 3.14159265359</p>
+        <p><strong>Стало:</strong> {{ 3.14159265359 | number:'1.2-2' }}</p>
+        <p><code>{{ 3.14159265359 | number:'1.2-2' }}</code></p>
+        <p class="note">Формат: минимальное целых.минимум дробных-максимум дробных</p>
+      </div>
+      
+      <!-- 7. SlicePipe -->
+      <div class="demo-card">
+        <h4>7. SlicePipe (обрезка строки)</h4>
+        <p><strong>Было:</strong> Французский багет - традиционный хлеб...</p>
+        <p><strong>Стало:</strong> {{ 'Французский багет - традиционный хлеб с хрустящей корочкой' | slice:0:30 }}...</p>
+        <p><code>{{ 'Французский багет - традиционный хлеб с хрустящей корочкой' | slice:0:30 }}</code></p>
+        <p class="note">Оставляет только первые N символов</p>
+      </div>
+      
+      <!-- 8. Цепочка pipes -->
+      <div class="demo-card chain">
+        <h4>8. Цепочка pipes</h4>
+        <p><strong>Было:</strong> длинный текст для демонстрации</p>
+        <p><strong>Стало:</strong> {{ longText | slice:0:40 | uppercase }}</p>
+        <p><code>{{ longText | slice:0:40 | uppercase }}</code></p>
+        <p class="note">Сначала обрезаем (slice), потом переводим в верхний регистр (uppercase)</p>
+      </div>
+      
+      <!-- 9. Собственный pipe -->
+      <div class="demo-card custom">
+        <h4>9. Собственный pipe (ratingStars)</h4>
+        <p><strong>Было:</strong> 0.85 (85%)</p>
+        <p><strong>Стало:</strong> {{ 0.85 | ratingStars }}</p>
+        <p><code>{{ 0.85 | ratingStars }}</code></p>
+        <p class="note">Создали свой pipe, который превращает рейтинг в звездочки</p>
+      </div>
+      
+    </div>
+  </div>
+  
+  <!-- ============================================ -->
+  <!-- БЛОК 2: CRUD ОПЕРАЦИИ (ЛАБА №8)              -->
+  <!-- ============================================ -->
+  
+  <div class="crud-section">
+    <h3>📋 Управление рецептами (Лабораторная работа №8)</h3>
+    
+    <!-- ФОРМА ДОБАВЛЕНИЯ (POST-запрос) -->
+    <div class="add-form">
+      <h4>➕ Добавить новый рецепт</h4>
+      
+      <div class="form-group">
+        <label>Название *</label>
+        <input type="text" [(ngModel)]="newBread.name" placeholder="Например: Французский багет">
+      </div>
+      
+      <div class="form-group">
+        <label>Описание *</label>
+        <textarea [(ngModel)]="newBread.description" placeholder="Опишите хлеб..." rows="2"></textarea>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>Цена (₽) *</label>
+          <input type="number" [(ngModel)]="newBread.price" placeholder="300">
+        </div>
+        
+        <div class="form-group">
+          <label>Страна *</label>
+          <input type="text" [(ngModel)]="newBread.country" placeholder="Например: Франция">
+        </div>
+      </div>
+      
+      <div class="form-group checkbox-group">
+        <input type="checkbox" [(ngModel)]="newBread.isGlutenFree">
+        <label>Без глютена</label>
+      </div>
+      
+      <div class="form-group">
+        <label>Рейтинг (%)</label>
+        <input type="range" [(ngModel)]="newBread.rating" min="0" max="100" step="5">
+        <span>{{ newBread.rating }}%</span>
+      </div>
+      
+      <button (click)="addBread()" class="btn-add" [disabled]="isLoadingAdd">
+        {{ isLoadingAdd ? 'Добавление...' : '➕ Добавить рецепт (POST-запрос)' }}
+      </button>
+    </div>
+    
+    <!-- КНОПКА ОБНОВЛЕНИЯ (GET-запрос) -->
+    <div class="stats">
+      <button (click)="refreshList()" class="btn-refresh" [disabled]="isLoading">
+        🔄 {{ isLoading ? 'Загрузка...' : 'Обновить список (GET-запрос)' }}
+      </button>
+      <span>Всего рецептов: <strong>{{ breads.length }}</strong></span>
+    </div>
+    
+    <!-- СПИСОК РЕЦЕПТОВ (с кнопками DELETE) -->
+    <div class="breads-list">
+      <div *ngIf="isLoading" class="loading">⏳ Загрузка...</div>
+      
+      <div *ngIf="!isLoading">
+        <div *ngIf="breads.length === 0" class="empty-list">
+          🍞 Нет рецептов. Добавьте первый!
+        </div>
+        
+        <div *ngFor="let bread of breads" class="bread-card">
+          <div class="bread-info">
+            <h3>{{ bread.name | uppercase }}</h3>
+            <p class="description">{{ bread.shortDescription || (bread.description | slice:0:80) }}</p>
+            
+            <div class="bread-details">
+              <span class="price">💰 {{ bread.price | currency:'RUB':'symbol':'1.0-0' }}</span>
+              <span class="country">🌍 {{ bread.country | lowercase }}</span>
+            </div>
+            
+            <div class="bread-meta">
+              <span class="date">📅 {{ bread.createdDate | date:'dd.MM.yyyy' }}</span>
+              <span class="rating">⭐ {{ bread.rating | percent:'1.0-0' }} ({{ bread.rating | ratingStars }})</span>
+              <span class="gluten" [class.free]="bread.isGlutenFree">
+                🍞 {{ bread.isGlutenFree ? 'Без глютена ✅' : 'Содержит глютен ❌' }}
+              </span>
+            </div>
+          </div>
+          
+          <div class="bread-actions">
+            <button (click)="deleteBread(bread.id)" class="btn-delete" title="Удалить рецепт">
+              🗑️ Удалить (DELETE-запрос)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ============================================ -->
+  <!-- ПОЯСНЕНИЕ                                    -->
+  <!-- ============================================ -->
+  
+  <div class="explanation">
+    <h3>📖 Что здесь реализовано?</h3>
+    <ul>
+      <li><strong>Лабораторная №8 — CRUD операции:</strong> GET, POST, DELETE запросы к API</li>
+      <li><strong>Лабораторная №9 — Pipes:</strong> CurrencyPipe, PercentPipe, DatePipe, SlicePipe, UpperCasePipe, LowerCasePipe, DecimalPipe, цепочки pipes, собственный pipe ratingStars</li>
+    </ul>
+  </div>
+</div>

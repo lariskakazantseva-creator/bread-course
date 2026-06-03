@@ -1,0 +1,22 @@
+.about {
+  h1 {
+    text-align: center;
+    color: #5D3A1A;
+    margin-bottom: 3rem;
+  }
+
+  &-content {
+    max-width: 800px;
+    margin: 0 auto;
+    
+    h2 {
+      color: #8B4513;
+      margin: 2rem 0 1rem;
+    }
+    
+    p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+  }
+}

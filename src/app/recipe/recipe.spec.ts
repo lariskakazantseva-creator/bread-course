@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { RecipeComponent } from './recipe';
+
+describe('Recipe', () => {
+  let component: RecipeComponent;
+  let fixture: ComponentFixture<RecipeComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [RecipeComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(RecipeComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

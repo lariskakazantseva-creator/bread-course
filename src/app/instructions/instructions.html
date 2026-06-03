@@ -1,0 +1,18 @@
+<div class="instructions-box">
+  <h4>👩‍🍳 Рекомендации по выпечке:</h4>
+  
+  <div class="recommendations">
+    <p><strong>🌡️ Температура:</strong> {{ temperature }}°C</p>
+    <p><strong>⏱️ Время выпечки:</strong> {{ bakingTime }} минут</p>
+    <p *ngIf="advice" class="advice"><strong>💡 Совет:</strong> {{ advice }}</p>
+  </div>
+
+  <div class="additional-info">
+    <h5>📖 Дополнительные советы:</h5>
+    <ng-content></ng-content>
+  </div>
+
+  <div *ngIf="customNote" class="special-note">
+    <ng-content select="[customNote]"></ng-content>
+  </div>
+</div>

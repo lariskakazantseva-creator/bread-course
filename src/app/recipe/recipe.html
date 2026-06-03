@@ -1,0 +1,30 @@
+<div class="recipe-container">
+  <h2>🥖 {{ recipeTitle }}</h2>
+  
+  <div class="title-control">
+    <input #recipeTitleInput type="text" [value]="recipeTitle" placeholder="Название рецепта">
+    <button (click)="updateTitle()">Изменить название</button>
+    <button (click)="showSelectedIngredients()" class="info-btn">
+      📋 Посмотреть выбранное
+    </button>
+  </div>
+
+  <app-ingredients 
+    [ingredientsList]="ingredients"
+    (ingredientsChange)="updateRecommendations($event)">
+  </app-ingredients>
+  
+  <app-instructions 
+    [temperature]="temperature"
+    [bakingTime]="bakingTime"
+    [advice]="advice">
+    
+    <p>🔹 Перед выпечкой дайте тесту подойти 30-40 минут</p>
+    <p>🔹 Сделайте надрезы на тесте для красивого разрыва</p>
+    <p>🔹 Проверяйте готовность деревянной палочкой</p>
+    
+    <div customNote class="custom-tip">
+      ⭐ СОВЕТ ОТ ПЕКАРЯ: Если хотите хрустящую корочку, поставьте в духовку миску с водой!
+    </div>
+  </app-instructions>
+</div>

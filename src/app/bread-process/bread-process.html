@@ -1,0 +1,35 @@
+<div class="container">
+  <h2>🥖 Жизненный цикл компонента</h2>
+
+  <div class="controls">
+    <p>Текущий рецепт: <strong>{{ breadType }}</strong></p>
+    <button (click)="changeRecipe()">Сменить рецепт</button>
+    <button (click)="clearCalls()">Очистить список</button>
+  </div>
+ 
+  <div class="content">
+    <h3>📋 Ингредиенты:</h3>
+    <ul>
+      <li>🍞 Мука - 500г</li>
+      <li>💧 Вода - 300мл</li>
+      <li>🧂 Соль - 10г</li>
+      <li>🌾 Дрожжи - 7г</li>
+      <li>🫒 Масло - 30мл</li>
+    </ul>
+  </div>
+  
+  <div class="calls">
+    <h3>📋 Вызовы методов (сверху самые новые):</h3>
+    <div class="call-list">
+      <div *ngFor="let call of calls" class="call-item">
+        {{ call }}
+      </div>
+      <div *ngIf="calls.length === 0" class="empty">
+        Нажмите "Сменить рецепт" чтобы увидеть вызовы
+      </div>
+    </div>
+  </div>
+  
+
+
+</div>

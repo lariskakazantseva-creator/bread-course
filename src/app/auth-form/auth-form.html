@@ -1,0 +1,185 @@
+<div class="forms-container">
+  <h2>🔐 Авторизация и регистрация</h2>
+  
+  <div class="form-section">
+    <h3>📋 Вход в систему</h3>
+
+    <form 
+      #loginFormTemplate="ngForm"
+      (ngSubmit)="onSubmitLogin(loginFormTemplate)" 
+      class="login-form">
+      
+      <div class="form-group">
+        <label for="login-email">Email *</label>
+        <input 
+          id="login-email"
+          name="email"
+          type="email" 
+          [(ngModel)]="loginData.email"
+          #emailInput="ngModel"
+          required
+          email
+          class="form-control"
+          placeholder="example@mail.com">
+
+        <div class="error-messages" *ngIf="loginSubmitted && emailInput.invalid">
+          <small *ngIf="emailInput.errors?.['required']">
+            ⚠️ Email обязателен
+          </small>
+          <small *ngIf="emailInput.errors?.['email']">
+            ⚠️ Введите корректный email
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Пароль *</label>
+        <input 
+          id="login-password"
+          name="password"
+          type="password" 
+          [(ngModel)]="loginData.password"
+          #passwordInput="ngModel"
+          required
+          minlength="6"
+          maxlength="20"
+          class="form-control"
+          placeholder="от 6 до 20 символов">
+
+        <div class="error-messages" *ngIf="loginSubmitted && passwordInput.invalid">
+          <small *ngIf="passwordInput.errors?.['required']">
+            ⚠️ Пароль обязателен
+          </small>
+          <small *ngIf="passwordInput.errors?.['minlength']">
+            ⚠️ Минимум 6 символов (сейчас {{ passwordInput.errors?.['minlength']?.actualLength }})
+          </small>
+          <small *ngIf="passwordInput.errors?.['maxlength']">
+            ⚠️ Максимум 20 символов
+          </small>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+  
+  </div>
+  
+  <div class="form-section">
+    <h3>📝 Регистрация нового пользователя</h3>
+    
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmitRegister()" class="register-form">
+
+      <div class="form-group">
+        <label for="full-name">ФИО *</label>
+        <input 
+          id="full-name"
+          type="text" 
+          formControlName="fullName"
+          class="form-control"
+          placeholder="Иванов Иван Иванович">
+        
+        <div class="error-messages" *ngIf="registerSubmitted && registerFormControls['fullName'].invalid">
+          <small *ngIf="registerFormControls['fullName'].errors?.['required']">
+            ⚠️ ФИО обязательно
+          </small>
+          <small *ngIf="registerFormControls['fullName'].errors?.['minlength']">
+            ⚠️ Минимум 5 символов
+          </small>
+          <small *ngIf="registerFormControls['fullName'].errors?.['maxlength']">
+            ⚠️ Максимум 50 символов
+          </small>
+          <small *ngIf="registerFormControls['fullName'].errors?.['pattern']">
+            ⚠️ Только буквы и пробелы
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="register-email">Email *</label>
+        <input 
+          id="register-email"
+          type="email" 
+          formControlName="email"
+          class="form-control"
+          placeholder="user@example.com">
+        
+        <div class="error-messages" *ngIf="registerSubmitted && registerFormControls['email'].invalid">
+          <small *ngIf="registerFormControls['email'].errors?.['required']">
+            ⚠️ Email обязателен
+          </small>
+          <small *ngIf="registerFormControls['email'].errors?.['email']">
+            ⚠️ Введите корректный email
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Телефон *</label>
+        <input 
+          id="phone"
+          type="tel" 
+          formControlName="phone"
+          class="form-control"
+          placeholder="+71234567890 или 81234567890">
+        
+        <div class="error-messages" *ngIf="registerSubmitted && registerFormControls['phone'].invalid">
+          <small *ngIf="registerFormControls['phone'].errors?.['required']">
+            ⚠️ Телефон обязателен
+          </small>
+          <small *ngIf="registerFormControls['phone'].errors?.['pattern']">
+            ⚠️ Формат: +7XXXXXXXXXX или 8XXXXXXXXXX
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="birth-date">Дата рождения *</label>
+        <input 
+          id="birth-date"
+          type="date" 
+          formControlName="birthDate"
+          class="form-control">
+        
+        <div class="error-messages" *ngIf="registerSubmitted && registerFormControls['birthDate'].invalid">
+          <small *ngIf="registerFormControls['birthDate'].errors?.['required']">
+            ⚠️ Дата рождения обязательна
+          </small>
+          <small *ngIf="registerFormControls['birthDate'].errors?.['invalidDate']">
+            ⚠️ Введите корректную дату
+          </small>
+          <small *ngIf="registerFormControls['birthDate'].errors?.['futureDate']">
+            ⚠️ Дата не может быть в будущем
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Возраст *</label>
+        <input 
+          id="age"
+          type="number" 
+          formControlName="age"
+          class="form-control"
+          placeholder="от 16 до 100 лет">
+        
+        <div class="error-messages" *ngIf="registerSubmitted && registerFormControls['age'].invalid">
+          <small *ngIf="registerFormControls['age'].errors?.['required']">
+            ⚠️ Возраст обязателен
+          </small>
+          <small *ngIf="registerFormControls['age'].errors?.['min']">
+            ⚠️ Минимальный возраст: 16 лет
+          </small>
+          <small *ngIf="registerFormControls['age'].errors?.['max']">
+            ⚠️ Максимальный возраст: 100 лет
+          </small>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-success">Зарегистрироваться</button>
+    </form>
+  </div>
+  
+  <div class="reset-section">
+    <button (click)="resetAllForms()" class="btn btn-reset">🗑️ Очистить все формы</button>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+.ingredients-box {
+  background: #fff8f0;
+  border: 1px solid #d4a373;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+  
+  h4 {
+    color: #8b4513;
+    margin-top: 0;
+  }
+  
+  .hint {
+    font-size: 0.8rem;
+    color: #999;
+    margin-bottom: 15px;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    
+    li {
+      padding: 10px;
+      margin: 5px 0;
+      background: #f0e6d8;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+      &:hover {
+        background: #e0c9a6;
+      }
+      
+      &.selected {
+        background: #d4a373;
+        color: white;
+        
+        .checkbox {
+          color: white;
+        }
+      }
+      
+      .checkbox {
+        font-size: 1.1rem;
+      }
+      
+      .ingredient-name {
+        flex: 1;
+      }
+    }
+  }
+  
+  .reset-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #e0c9a6;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    
+    &:hover {
+      background: #d4a373;
+      color: white;
+    }
+  }
+}

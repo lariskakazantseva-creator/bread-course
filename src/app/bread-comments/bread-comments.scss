@@ -1,0 +1,129 @@
+.comments-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  
+  h1 {
+    color: #8b4513;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+}
+
+.comments-list {
+  max-height: 500px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  
+  .comment-item {
+    background-color: #fff9f0;
+    border: 1px solid #e0c9a6;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    
+    &.admin-comment {
+      background-color: #fff0e0;
+      border-left: 4px solid #8b4513;
+    }
+    
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        
+        .time {
+          color: #999;
+          font-size: 0.85rem;
+        }
+      }
+    }
+    
+    .comment-text {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .comment-actions {
+      display: flex;
+      gap: 10px;
+      
+      button {
+        padding: 5px 15px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        
+        &:first-child {
+          background-color: #f0e6d8;
+          color: #5d3a1a;
+          
+          &:hover {
+            background-color: #d4a373;
+            color: white;
+          }
+        }
+        
+        &:last-child {
+          background-color: #ffe6e6;
+          color: #dc3545;
+          
+          &:hover {
+            background-color: #ffcccc;
+          }
+        }
+      }
+    }
+  }
+}
+
+.comment-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  
+  input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #d4a373;
+    border-radius: 25px;
+    font-size: 1rem;
+    
+    &:focus {
+      outline: none;
+      border-color: #8b4513;
+    }
+  }
+  
+  button {
+    padding: 12px 25px;
+    background-color: #d4a373;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    
+    &:hover:not(:disabled) {
+      background-color: #8b4513;
+    }
+    
+    &:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.user-status {
+  text-align: right;
+  color: #666;
+  
+  strong {
+    color: #8b4513;
+  }
+}

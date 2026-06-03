@@ -1,0 +1,58 @@
+.recipe-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fffaf5;
+  border-radius: 15px;
+  
+  h2 {
+    color: #8b4513;
+    text-align: center;
+    border-bottom: 2px solid #d4a373;
+    padding-bottom: 10px;
+  }
+  
+  .title-control {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    
+    input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #d4a373;
+      border-radius: 5px;
+    }
+    
+    button {
+      padding: 8px 15px;
+      background: #d4a373;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      
+      &:hover {
+        background: #8b4513;
+      }
+    }
+    
+    .info-btn {
+      background: #e0c9a6;
+      color: #5d3a1a;
+      
+      &:hover {
+        background: #d4a373;
+        color: white;
+      }
+    }
+  }
+  
+ 
+.custom-tip {
+  background: #e8f5e9;
+  padding: 10px;
+  border-radius: 5px;
+  color: #2e7d32;
+}
+}

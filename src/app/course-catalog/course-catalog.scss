@@ -1,0 +1,126 @@
+.catalog-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fffaf5;
+  border-radius: 15px;
+  
+  h2 {
+    color: #8b4513;
+    text-align: center;
+  }
+  
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+    justify-content: center;
+    
+    button {
+      padding: 8px 15px;
+      background: #f0e6d8;
+      border: 1px solid #d4a373;
+      border-radius: 20px;
+      cursor: pointer;
+      
+      &:hover {
+        background: #d4a373;
+        color: white;
+      }
+      
+      &.active {
+        background: #8b4513;
+        color: white;
+      }
+    }
+  }
+  
+  .info {
+    background: #f0e6d8;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .courses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    
+    .course-card {
+      background: white;
+      border: 1px solid #e0c9a6;
+      border-radius: 10px;
+      padding: 15px;
+      
+      &.unavailable {
+        opacity: 0.6;
+        background: #f5f5f5;
+      }
+      
+      h3 {
+        color: #8b4513;
+        margin: 0 0 10px 0;
+      }
+      
+      .description {
+        color: #666;
+        margin-bottom: 15px;
+      }
+      
+      .details {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        
+        .level {
+          padding: 2px 8px;
+          background: #f0e6d8;
+          border-radius: 12px;
+        }
+        
+        .rating {
+          font-weight: bold;
+        }
+      }
+      
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+        
+        .price {
+          font-size: 1.3rem;
+          font-weight: bold;
+          color: #8b4513;
+        }
+        
+        .status {
+          padding: 3px 10px;
+          border-radius: 15px;
+          
+          &.available {
+            background: #e8f5e8;
+            color: #2e7d32;
+          }
+          
+          &.unavailable {
+            background: #ffebee;
+            color: #c62828;
+          }
+        }
+      }
+    }
+  }
+  
+  .explanation {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+}

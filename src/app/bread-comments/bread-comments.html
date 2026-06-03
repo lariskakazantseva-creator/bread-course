@@ -1,0 +1,47 @@
+<div class="comments-container">
+  <h1>{{ pageTitle }}</h1> 
+  
+  <div class="comments-list">
+    <div *ngFor="let comment of comments" 
+         class="comment-item"
+         [class.admin-comment]="comment.user === currentUser"> 
+      
+      <div class="comment-header">
+        <div class="user-info">
+          <strong [style.color]="comment.user === currentUser ? adminColor : normalColor"> 
+            {{ comment.user }}
+          </strong>
+          <span class="time">{{ formatTime(comment.time) }}</span>
+        </div>
+        <span class="likes">❤️ {{ comment.likes }}</span>
+      </div>
+      
+      <div class="comment-text">
+        {{ comment.text }}
+      </div>
+      
+      <div class="comment-actions">
+        <button (click)="likeComment(comment.id)">👍 Нравится</button> 
+        <button (click)="deleteComment(comment.id)" 
+                *ngIf="comment.user === currentUser">🗑️ Удалить</button> 
+      </div>
+    </div>
+  </div>
+
+  <div class="comment-form">
+    <input [(ngModel)]="newComment"  
+           [placeholder]="inputPlaceholder" 
+           [attr.maxlength]="maxCommentLength" 
+           (keyup.enter)="addComment()"> 
+    
+    <button (click)="addComment()" 
+            [disabled]="!newComment"> 
+      Отправить
+    </button>
+  </div>
+  
+  <div class="user-status">
+    <p>Вы вошли как: <strong>{{ currentUser }}</strong></p>
+    <p>Всего комментариев: {{ comments.length }}</p>
+  </div>
+</div>
